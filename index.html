@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Café Dolce | Coffee, Pastries & Community</title>
+  <meta name="description" content="The Café Dolce in Shoreline, WA. Freshly brewed coffee, in-house baked goods, and a welcoming community space." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+            display: ['Playfair Display', 'ui-serif', 'Georgia'],
+          },
+          colors: {
+            espresso: {
+              50: '#fbf7f3',
+              100: '#f6ede5',
+              200: '#ead6c6',
+              300: '#d9b89d',
+              400: '#c5926f',
+              500: '#a97455',
+              600: '#875a42',
+              700: '#684635',
+              800: '#4b3326',
+              900: '#2f2118',
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(0,0,0,.10)',
+            glow: '0 10px 30px rgba(0,0,0,.18)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    /* Subtle grain */
+    .grain:before{
+      content:"";
+      position:absolute; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      pointer-events:none;
+    }
+    /* Better focus outlines */
+    :focus-visible { outline: 3px solid rgba(197,146,111,.7); outline-offset: 3px; }
+  </style>
+</head>
+
+<body class="bg-espresso-50 text-espresso-900 font-sans">
+  <!-- Skip link -->
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded-xl focus:shadow-soft">
+    Skip to content
+  </a>
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50">
+    <div class="bg-white/80 backdrop-blur border-b border-espresso-100">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="h-16 flex items-center justify-between">
+          <a href="#home" class="flex items-center gap-3 group" aria-label="The Café Dolce home">
+            <span class="inline-flex h-9 w-9 rounded-xl bg-espresso-900 text-espresso-50 items-center justify-center shadow-soft">
+              <!-- simple cup icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5">
+                <path d="M3 8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v1h1a3 3 0 1 1 0 6h-1a7 7 0 0 1-6 4H9a7 7 0 0 1-7-7V8Zm16 5h1a1 1 0 1 0 0-2h-1v2Z"/>
+              </svg>
+            </span>
+            <div class="leading-tight">
+              <div class="font-display text-lg tracking-tight group-hover:opacity-90">The Café Dolce</div>
+              <div class="text-xs text-espresso-600 -mt-0.5">Shoreline, WA</div>
+            </div>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Primary navigation">
+            <a class="navlink hover:text-espresso-700" href="#about">About</a>
+            <a class="navlink hover:text-espresso-700" href="#menu">Menu</a>
+            <a class="navlink hover:text-espresso-700" href="#gallery">Gallery</a>
+            <a class="navlink hover:text-espresso-700" href="#visit">Visit</a>
+            <a class="navlink hover:text-espresso-700" href="#contact">Contact</a>
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <a href="#contact" class="hidden sm:inline-flex items-center justify-center rounded-xl bg-espresso-900 text-white px-4 py-2 text-sm font-semibold shadow-soft hover:opacity-95">
+              Get in touch
+            </a>
+            <button id="mobileBtn" class="md:hidden inline-flex items-center justify-center rounded-xl border border-espresso-200 bg-white px-3 py-2 shadow-sm" aria-label="Open menu" aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="md:hidden hidden border-t border-espresso-100 bg-white">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-2 text-sm font-medium">
+          <a class="py-2" href="#about">About</a>
+          <a class="py-2" href="#menu">Menu</a>
+          <a class="py-2" href="#gallery">Gallery</a>
+          <a class="py-2" href="#visit">Visit</a>
+          <a class="py-2" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="pt-16">
+    <!-- Hero -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="absolute inset-0">
+        <!-- Original site image -->
+        <img
+          src="https://thecafedolce.com/wp-content/uploads/2023/04/Flower-2.jpeg"
+          alt=""
+          class="h-full w-full object-cover"
+          loading="eager"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-espresso-50"></div>
+      </div>
+
+      <div class="relative grain">
+        <div class="max-w-6xl mx-auto px-4 py-16 sm:py-24">
+          <div class="grid lg:grid-cols-12 gap-10 items-end">
+            <div class="lg:col-span-7">
+              <p class="inline-flex items-center gap-2 rounded-full bg-white/10 text-white px-4 py-2 text-xs font-semibold ring-1 ring-white/15">
+                Community coffee • Fresh pastries • Local art
+              </p>
+              <h1 class="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight">
+                A warm neighborhood café for great coffee and quiet moments.
+              </h1>
+              <p class="mt-5 text-white/90 max-w-xl leading-relaxed">
+                Freshly brewed coffee, in-house baked goods, and a welcoming space to meet, work, or unwind.
+              </p>
+
+              <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                <a href="#visit" class="inline-flex items-center justify-center rounded-xl bg-white text-espresso-900 px-5 py-3 text-sm font-semibold shadow-glow hover:bg-espresso-50">
+                  Plan your visit
+                </a>
+                <a href="#menu" class="inline-flex items-center justify-center rounded-xl bg-white/10 text-white px-5 py-3 text-sm font-semibold ring-1 ring-white/20 hover:bg-white/15">
+                  Explore menu highlights
+                </a>
+              </div>
+
+              <div class="mt-10 grid sm:grid-cols-3 gap-3">
+                <div class="rounded-2xl bg-white/10 ring-1 ring-white/15 p-4 text-white">
+                  <div class="text-xs uppercase tracking-wide text-white/70">Address</div>
+                  <div class="mt-1 text-sm font-semibold">17547 15th Ave NE, Shoreline, WA 98155</div>
+                </div>
+                <div class="rounded-2xl bg-white/10 ring-1 ring-white/15 p-4 text-white">
+                  <div class="text-xs uppercase tracking-wide text-white/70">Weekdays</div>
+                  <div class="mt-1 text-sm font-semibold">8:00 AM – 5:00 PM</div>
+                </div>
+                <div class="rounded-2xl bg-white/10 ring-1 ring-white/15 p-4 text-white">
+                  <div class="text-xs uppercase tracking-wide text-white/70">Weekends</div>
+                  <div class="mt-1 text-sm font-semibold">10:00 AM – 6:00 PM</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="bg-white/90 backdrop-blur rounded-3xl shadow-soft p-5 sm:p-6">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <h2 class="font-display text-2xl tracking-tight">Today’s picks</h2>
+                    <p class="mt-1 text-sm text-espresso-600">A few customer favorites.</p>
+                  </div>
+                  <span class="inline-flex items-center rounded-full bg-espresso-100 px-3 py-1 text-xs font-semibold text-espresso-800">
+                    Menu highlights
+                  </span>
+                </div>
+
+                <div class="mt-5 grid gap-4">
+                  <div class="flex gap-4 items-center">
+                    <img src="https://thecafedolce.com/wp-content/uploads/2023/04/Caffe-Latte-2.jpg" alt="Latte" class="h-16 w-16 rounded-2xl object-cover shadow-sm" loading="lazy">
+                    <div class="min-w-0">
+                      <div class="font-semibold">Caffè Latte</div>
+                      <div class="text-sm text-espresso-600">Classic espresso + silky milk.</div>
+                    </div>
+                  </div>
+                  <div class="flex gap-4 items-center">
+                    <img src="https://thecafedolce.com/wp-content/uploads/2023/04/Caffe-Mocha.jpg" alt="Mocha" class="h-16 w-16 rounded-2xl object-cover shadow-sm" loading="lazy">
+                    <div class="min-w-0">
+                      <div class="font-semibold">Caffè Mocha</div>
+                      <div class="text-sm text-espresso-600">Chocolate-forward, rich and smooth.</div>
+                    </div>
+                  </div>
+                  <div class="flex gap-4 items-center">
+                    <img src="https://thecafedolce.com/wp-content/uploads/2022/11/cropped-Cake-display-scaled-1-300x272.jpg" alt="Pastries display" class="h-16 w-16 rounded-2xl object-cover shadow-sm" loading="lazy">
+                    <div class="min-w-0">
+                      <div class="font-semibold">Baked goods</div>
+                      <div class="text-sm text-espresso-600">Rotating selection of pastries and treats.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-6 rounded-2xl bg-espresso-50 border border-espresso-100 p-4">
+                  <div class="text-sm font-semibold">Ordering cakes for events</div>
+                  <p class="mt-1 text-sm text-espresso-700">
+                    Gelatiamo/Alki Bakery cakes available for special orders. Please email at least 48 hours in advance.
+                  </p>
+                  <a href="mailto:info@thecafedolce.com" class="mt-3 inline-flex text-sm font-semibold text-espresso-900 underline underline-offset-4 hover:opacity-80">
+                    info@thecafedolce.com
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6">
+            <h2 class="font-display text-3xl sm:text-4xl tracking-tight">Coffee, pastries, and a space that feels like yours.</h2>
+            <p class="mt-4 text-espresso-700 leading-relaxed">
+              The Café Dolce is designed as a calm, friendly place to enjoy a great cup of coffee and something freshly baked—whether
+              you’re meeting friends, catching up on work, or simply taking a break.
+            </p>
+
+            <div class="mt-8 grid sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-white border border-espresso-100 p-5 shadow-sm">
+                <div class="font-semibold">Quality-focused coffee</div>
+                <p class="mt-1 text-sm text-espresso-700">Espresso-based classics served hot or iced.</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-espresso-100 p-5 shadow-sm">
+                <div class="font-semibold">In-house baked goods</div>
+                <p class="mt-1 text-sm text-espresso-700">A rotating selection of sweet and savory treats.</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-espresso-100 p-5 shadow-sm">
+                <div class="font-semibold">Community-first</div>
+                <p class="mt-1 text-sm text-espresso-700">A welcoming environment for neighbors and visitors.</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-espresso-100 p-5 shadow-sm">
+                <div class="font-semibold">Local art on display</div>
+                <p class="mt-1 text-sm text-espresso-700">Showcasing artists and creative work in the café.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="grid grid-cols-2 gap-4">
+              <img src="https://thecafedolce.com/wp-content/uploads/2023/04/Resized.jpg" alt="Coffee on a table" class="h-56 w-full rounded-3xl object-cover shadow-soft" loading="lazy">
+              <img src="https://thecafedolce.com/wp-content/uploads/2023/04/Espresso-Macchiato.jpg" alt="Espresso macchiato" class="h-56 w-full rounded-3xl object-cover shadow-soft" loading="lazy">
+              <img src="https://thecafedolce.com/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-21-at-1.53.39-AM-6-300x240.jpeg" alt="Café interior with guests" class="h-56 w-full rounded-3xl object-cover shadow-soft col-span-2" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="py-16 sm:py-20 bg-white border-y border-espresso-100">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <h2 class="font-display text-3xl sm:text-4xl tracking-tight">Menu highlights</h2>
+            <p class="mt-2 text-espresso-700">A quick look at the kinds of things you’ll find at the counter.</p>
+          </div>
+          <div class="flex gap-2">
+            <a class="inline-flex items-center justify-center rounded-xl border border-espresso-200 bg-espresso-50 px-4 py-2 text-sm font-semibold hover:bg-espresso-100"
+               href="https://thecafedolce.com/food-and-snacks/" target="_blank" rel="noopener">
+              View full drinks list
+            </a>
+            <a class="inline-flex items-center justify-center rounded-xl border border-espresso-200 bg-espresso-50 px-4 py-2 text-sm font-semibold hover:bg-espresso-100"
+               href="https://thecafedolce.com/food/" target="_blank" rel="noopener">
+              View food page
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-3xl bg-espresso-50 border border-espresso-100 p-4 sm:p-6">
+          <div class="flex flex-col lg:flex-row gap-6 lg:items-center lg:justify-between">
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Menu categories">
+              <button class="tabbtn px-4 py-2 rounded-xl text-sm font-semibold bg-white shadow-sm border border-espresso-200"
+                data-tab="coffee" role="tab" aria-selected="true">Coffee</button>
+              <button class="tabbtn px-4 py-2 rounded-xl text-sm font-semibold bg-espresso-50 border border-espresso-200 hover:bg-espresso-100"
+                data-tab="pastries" role="tab" aria-selected="false">Pastries</button>
+              <button class="tabbtn px-4 py-2 rounded-xl text-sm font-semibold bg-espresso-50 border border-espresso-200 hover:bg-espresso-100"
+                data-tab="kitchen" role="tab" aria-selected="false">Kitchen</button>
+            </div>
+            <p class="text-sm text-espresso-700">
+              Espresso & coffee available hot or iced. Kitchen hours are typically in the morning.
+            </p>
+          </div>
+
+          <div class="mt-6 grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl overflow-hidden shadow-soft">
+                <img id="menuImage" src="https://thecafedolce.com/wp-content/uploads/2023/04/Caffe-Latte.jpg" alt="Featured menu item" class="h-72 w-full object-cover" loading="lazy">
+              </div>
+              <div class="mt-4 rounded-2xl bg-white border border-espresso-100 p-4">
+                <div class="text-sm font-semibold">Good to know</div>
+                <ul class="mt-2 text-sm text-espresso-700 list-disc pl-5 space-y-1">
+                  <li>Milk alternatives and add-ons available.</li>
+                  <li>Ask about seasonal specials.</li>
+                  <li>Need an event cake? Email at least 48 hours ahead.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div id="menuPanel" class="grid sm:grid-cols-2 gap-4" role="tabpanel"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <h2 class="font-display text-3xl sm:text-4xl tracking-tight">Gallery</h2>
+            <p class="mt-2 text-espresso-700">Coffee, pastries, and snapshots from the café’s community vibe.</p>
+          </div>
+          <a href="https://thecafedolce.com/gallery/" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center rounded-xl bg-espresso-900 text-white px-4 py-2 text-sm font-semibold shadow-soft hover:opacity-95">
+            View original gallery
+          </a>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
+          <!-- Use data-full for lightbox -->
+          <button class="gimg group relative overflow-hidden rounded-3xl shadow-soft" data-full="https://thecafedolce.com/wp-content/uploads/2023/04/Caffe-Mocha.jpg" aria-label="Open image">
+            <img src="https://thecafedolce.com/wp-content/uploads/2023/04/Caffe-Mocha.jpg" alt="Caffè mocha" class="h-44 sm:h-56 w-full object-cover group-hover:scale-[1.03] transition" loading="lazy">
+          </button>
+
+          <button class="gimg group relative overflow-hidden rounded-3xl shadow-soft" data-full="https://thecafedolce.com/wp-content/uploads/2023/04/Americano.jpg" aria-label="Open image">
+            <img src="https://thecafedolce.com/wp-content/uploads/2023/04/Americano.jpg" alt="Americano" class="h-44 sm:h-56 w-full object-cover group-hover:scale-[1.03] transition" loading="lazy">
+          </button>
+
+          <button class="gimg group relative overflow-hidden rounded-3xl shadow-soft" data-full="https://thecafedolce.com/wp-content/uploads/2023/04/Espresso-Macchiato.jpg" aria-label="Open image">
+            <img src="https://thecafedolce.com/wp-content/uploads/2023/04/Espresso-Macchiato.jpg" alt="Espresso macchiato" class="h-44 sm:h-56 w-full object-cover group-hover:scale-[1.03] transition" loading="lazy">
+          </button>
+
+          <button class="gimg group relative overflow-hidden rounded-3xl shadow-soft" data-full="https://thecafedolce.com/wp-content/uploads/2022/11/cropped-Cake-display-scaled-1-300x272.jpg" aria-label="Open image">
+            <img src="https://thecafedolce.com/wp-content/uploads/2022/11/cropped-Cake-display-scaled-1-300x272.jpg" alt="Pastry case" class="h-44 sm:h-56 w-full object-cover group-hover:scale-[1.03] transition" loading="lazy">
+          </button>
+
+          <button class="gimg group relative overflow-hidden rounded-3xl shadow-soft" data-full="https://thecafedolce.com/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-21-at-1.53.39-AM-6-300x240.jpeg" aria-label="Open image">
+            <img src="https://thecafedolce.com/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-21-at-1.53.39-AM-6-300x240.jpeg" alt="Guests in the café" class="h-44 sm:h-56 w-full object-cover group-hover:scale-[1.03] transition" loading="lazy">
+          </button>
+
+          <button class="gimg group relative overflow-hidden rounded-3xl shadow-soft" data-full="https://thecafedolce.com/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-21-at-1.53.39-AM-4-300x240.jpeg" aria-label="Open image">
+            <img src="https://thecafedolce.com/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-21-at-1.53.39-AM-4-300x240.jpeg" alt="Art showcase event" class="h-44 sm:h-56 w-full object-cover group-hover:scale-[1.03] transition" loading="lazy">
+          </button>
+        </div>
+
+        <div class="mt-10 rounded-3xl bg-white border border-espresso-100 p-6 shadow-sm">
+          <div class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7">
+              <h3 class="font-display text-2xl tracking-tight">Supporting local artists</h3>
+              <p class="mt-2 text-espresso-700 leading-relaxed">
+                The café periodically provides wall space for community artists to exhibit their work and connect with visitors.
+                If you’d like to be featured, reach out and share your portfolio.
+              </p>
+              <a href="#contact" class="mt-4 inline-flex text-sm font-semibold text-espresso-900 underline underline-offset-4 hover:opacity-80">
+                Contact us about displaying art
+              </a>
+            </div>
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+              <img src="https://thecafedolce.com/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-21-at-1.53.39-AM-8-300x240.jpeg" alt="Artwork displayed" class="h-36 w-full rounded-2xl object-cover shadow-sm" loading="lazy">
+              <img src="https://thecafedolce.com/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-21-at-1.53.39-AM-11-300x240.jpeg" alt="Art wall" class="h-36 w-full rounded-2xl object-cover shadow-sm" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section id="visit" class="py-16 sm:py-20 bg-espresso-900 text-white">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-6">
+            <h2 class="font-display text-3xl sm:text-4xl tracking-tight">Visit The Café Dolce</h2>
+            <p class="mt-3 text-white/85 leading-relaxed">
+              Stop in for coffee, pastries, and a relaxed place to gather. We’re located in Shoreline, Washington.
+            </p>
+
+            <div class="mt-7 grid sm:grid-cols-2 gap-4">
+              <div class="rounded-3xl bg-white/10 ring-1 ring-white/15 p-5">
+                <div class="text-xs uppercase tracking-wide text-white/70">Address</div>
+                <div class="mt-1 font-semibold">17547 15th Ave NE<br/>Shoreline, WA 98155</div>
+                <a class="mt-3 inline-flex text-sm font-semibold underline underline-offset-4 hover:opacity-90"
+                   target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=17547%2015th%20Ave%20NE%20Shoreline%20WA%2098155">
+                  Get directions
+                </a>
+              </div>
+              <div class="rounded-3xl bg-white/10 ring-1 ring-white/15 p-5">
+                <div class="text-xs uppercase tracking-wide text-white/70">Hours</div>
+                <div class="mt-1 font-semibold">Mon–Fri: 8:00 AM – 5:00 PM<br/>Sat–Sun: 10:00 AM – 6:00 PM</div>
+                <div class="mt-3 text-sm text-white/85">Hours may vary on holidays.</div>
+              </div>
+            </div>
+
+            <div class="mt-7 rounded-3xl bg-white/10 ring-1 ring-white/15 p-5">
+              <div class="font-semibold">Planning an event?</div>
+              <p class="mt-1 text-sm text-white/85">
+                For special cake orders, please email at least 48 hours in advance.
+              </p>
+              <a href="mailto:info@thecafedolce.com" class="mt-3 inline-flex text-sm font-semibold underline underline-offset-4 hover:opacity-90">
+                info@thecafedolce.com
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl overflow-hidden shadow-glow ring-1 ring-white/10">
+              <iframe
+                title="Map to The Café Dolce"
+                class="w-full h-[420px]"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=17547%2015th%20Ave%20NE%20Shoreline%20WA%2098155&output=embed">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <h2 class="font-display text-3xl sm:text-4xl tracking-tight">Contact</h2>
+            <p class="mt-3 text-espresso-700 leading-relaxed">
+              Have a question, want to display artwork, or need an event order? Send a message and we’ll route it to the right place.
+            </p>
+
+            <div class="mt-6 space-y-3">
+              <div class="rounded-2xl bg-white border border-espresso-100 p-4 shadow-sm">
+                <div class="text-xs uppercase tracking-wide text-espresso-600">Email</div>
+                <a class="mt-1 block font-semibold underline underline-offset-4 hover:opacity-80" href="mailto:info@thecafedolce.com">
+                  info@thecafedolce.com
+                </a>
+              </div>
+              <div class="rounded-2xl bg-white border border-espresso-100 p-4 shadow-sm">
+                <div class="text-xs uppercase tracking-wide text-espresso-600">Social</div>
+                <a class="mt-1 inline-flex font-semibold underline underline-offset-4 hover:opacity-80"
+                   href="https://www.facebook.com/thecafedolce/" target="_blank" rel="noopener">
+                  Facebook
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl bg-white border border-espresso-100 shadow-soft p-6 sm:p-8">
+              <h3 class="font-display text-2xl tracking-tight">Send a message</h3>
+              <p class="mt-2 text-sm text-espresso-700">
+                This form is front-end only. To make it functional, connect it to your email provider or backend endpoint.
+              </p>
+
+              <form id="contactForm" class="mt-6 grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-sm font-semibold" for="firstName">First name</label>
+                  <input id="firstName" name="firstName" type="text" class="mt-1 w-full rounded-xl border border-espresso-200 bg-espresso-50 px-4 py-3 text-sm focus:border-espresso-400" required />
+                </div>
+                <div>
+                  <label class="text-sm font-semibold" for="lastName">Last name</label>
+                  <input id="lastName" name="lastName" type="text" class="mt-1 w-full rounded-xl border border-espresso-200 bg-espresso-50 px-4 py-3 text-sm focus:border-espresso-400" required />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="text-sm font-semibold" for="email">Email</label>
+                  <input id="email" name="email" type="email" class="mt-1 w-full rounded-xl border border-espresso-200 bg-espresso-50 px-4 py-3 text-sm focus:border-espresso-400" required />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="text-sm font-semibold" for="message">Message</label>
+                  <textarea id="message" name="message" rows="5" class="mt-1 w-full rounded-xl border border-espresso-200 bg-espresso-50 px-4 py-3 text-sm focus:border-espresso-400" required></textarea>
+                </div>
+
+                <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <button type="submit" class="inline-flex items-center justify-center rounded-xl bg-espresso-900 text-white px-5 py-3 text-sm font-semibold shadow-soft hover:opacity-95">
+                    Submit
+                  </button>
+                  <p class="text-xs text-espresso-600">
+                    By submitting, you agree we may contact you back via email.
+                  </p>
+                </div>
+
+                <div id="formNote" class="sm:col-span-2 hidden rounded-2xl border border-espresso-200 bg-espresso-50 px-4 py-3 text-sm"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-espresso-100 bg-white">
+      <div class="max-w-6xl mx-auto px-4 py-10">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <div class="font-display text-xl">The Café Dolce</div>
+            <div class="text-sm text-espresso-600">17547 15th Ave NE, Shoreline, WA 98155</div>
+          </div>
+          <div class="flex flex-wrap gap-4 text-sm font-semibold">
+            <a href="#about" class="hover:opacity-80">About</a>
+            <a href="#menu" class="hover:opacity-80">Menu</a>
+            <a href="#gallery" class="hover:opacity-80">Gallery</a>
+            <a href="#visit" class="hover:opacity-80">Visit</a>
+            <a href="#contact" class="hover:opacity-80">Contact</a>
+          </div>
+        </div>
+        <div class="mt-8 text-xs text-espresso-500">
+          © <span id="year"></span> The Café Dolce. Built as a one-page concept using Tailwind CSS.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[200] hidden">
+    <div class="absolute inset-0 bg-black/70" data-close="1"></div>
+    <div class="relative max-w-4xl mx-auto px-4 h-full flex items-center justify-center">
+      <div class="relative w-full">
+        <button class="absolute -top-12 right-0 text-white/90 hover:text-white text-sm font-semibold" data-close="1">
+          Close (Esc)
+        </button>
+        <img id="lightboxImg" src="" alt="Gallery image" class="w-full max-h-[75vh] object-contain rounded-3xl shadow-glow bg-black/20" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const mobileBtn = document.getElementById('mobileBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn?.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+    // Close mobile menu on click
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Active nav link (IntersectionObserver)
+    const sections = ['home','about','menu','gallery','visit','contact']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    const navLinks = Array.from(document.querySelectorAll('.navlink'));
+    const setActive = (id) => {
+      navLinks.forEach(l => {
+        const on = l.getAttribute('href') === `#${id}`;
+        l.classList.toggle('text-espresso-900', on);
+        l.classList.toggle('text-espresso-600', !on);
+        l.classList.toggle('underline', on);
+        l.classList.toggle('underline-offset-8', on);
+      });
+    };
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) setActive(e.target.id);
+      });
+    }, { rootMargin: '-30% 0px -60% 0px', threshold: 0.01 });
+
+    sections.forEach(s => obs.observe(s));
+
+    // Menu data + tabs
+    const menuData = {
+      coffee: {
+        image: 'https://thecafedolce.com/wp-content/uploads/2023/04/Caffe-Latte.jpg',
+        items: [
+          { title: "Drip Coffee", desc: "Simple, warm, and satisfying." },
+          { title: "Americano", desc: "Espresso with hot water; clean finish." },
+          { title: "Caffè Latte", desc: "Espresso with steamed milk." },
+          { title: "Cappuccino", desc: "Balanced espresso + foam." },
+          { title: "Caffè Mocha", desc: "Chocolate and espresso—rich and smooth." },
+          { title: "Espresso / Doppio", desc: "Straight shots for the purists." },
+        ]
+      },
+      pastries: {
+        image: 'https://thecafedolce.com/wp-content/uploads/2022/11/cropped-Cake-display-scaled-1-300x272.jpg',
+        items: [
+          { title: "Coffee Cakes", desc: "Classic comfort with your cup." },
+          { title: "Banana Bread", desc: "Moist, sweet, and just right." },
+          { title: "Savory Rolls", desc: "Grab-and-go options with a savory bite." },
+          { title: "Seasonal Treats", desc: "Ask about what’s fresh today." },
+          { title: "Cakes for events", desc: "Special orders available with advance notice." },
+          { title: "Pastry case favorites", desc: "A rotating selection of baked goods." },
+        ]
+      },
+      kitchen: {
+        image: 'https://thecafedolce.com/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-21-at-1.53.39-AM-6-300x240.jpeg',
+        items: [
+          { title: "Morning kitchen hours", desc: "Typically served earlier in the day." },
+          { title: "Soups & warm bites", desc: "Comfort food options when available." },
+          { title: "Grilled cheese", desc: "A classic café staple." },
+          { title: "Grab-and-go", desc: "Quick choices for busy days." },
+          { title: "Group-friendly seating", desc: "A comfortable place to meet." },
+          { title: "Ask about specials", desc: "Seasonal and rotating offerings." },
+        ]
+      }
+    };
+
+    const menuPanel = document.getElementById('menuPanel');
+    const menuImage = document.getElementById('menuImage');
+
+    function renderMenu(tabKey) {
+      const data = menuData[tabKey];
+      menuImage.src = data.image;
+
+      menuPanel.innerHTML = data.items.map(i => `
+        <div class="rounded-2xl bg-white border border-espresso-100 p-5 shadow-sm">
+          <div class="font-semibold">${i.title}</div>
+          <p class="mt-1 text-sm text-espresso-700">${i.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    const tabBtns = Array.from(document.querySelectorAll('.tabbtn'));
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      tabBtns.forEach(b => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', String(active));
+        b.className = active
+          ? 'tabbtn px-4 py-2 rounded-xl text-sm font-semibold bg-white shadow-sm border border-espresso-200'
+          : 'tabbtn px-4 py-2 rounded-xl text-sm font-semibold bg-espresso-50 border border-espresso-200 hover:bg-espresso-100';
+      });
+      renderMenu(tab);
+    }));
+    renderMenu('coffee');
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    document.querySelectorAll('.gimg').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-full') || btn.querySelector('img')?.src;
+        if (!src) return;
+        lightboxImg.src = src;
+        lightbox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+    lightbox.addEventListener('click', (e) => {
+      if (e.target?.dataset?.close === '1') closeLightbox();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+    });
+
+    // Contact form (front-end only)
+    const form = document.getElementById('contactForm');
+    const formNote = document.getElementById('formNote');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const first = document.getElementById('firstName').value.trim();
+      const last = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!first || !last || !emailOk || !msg) {
+        formNote.classList.remove('hidden');
+        formNote.classList.remove('border-espresso-200','bg-espresso-50','text-espresso-800');
+        formNote.classList.add('border-red-200','bg-red-50','text-red-800');
+        formNote.textContent = 'Please complete all fields with a valid email address.';
+        return;
+      }
+
+      // Demo success state (replace with real POST to your backend)
+      formNote.classList.remove('hidden');
+      formNote.classList.remove('border-red-200','bg-red-50','text-red-800');
+      formNote.classList.add('border-espresso-200','bg-espresso-50','text-espresso-800');
+      formNote.textContent = 'Thanks! Your message is ready to send. Connect this form to a backend endpoint to deliver emails.';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
